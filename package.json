@@ -1,0 +1,32 @@
+{
+  "name": "gabal-library",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Gabal Library Management System - Monorepo (Frontend + Backend)",
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
+  "scripts": {
+    "install:all": "npm install",
+    "dev": "concurrently -n BACKEND,FRONTEND -c cyan,magenta \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:frontend": "npm --workspace=frontend run dev",
+    "dev:backend": "npm --workspace=backend run dev",
+    "build": "npm run validate:backend && npm run build:frontend",
+    "build:frontend": "npm --workspace=frontend run build",
+    "build:vercel": "npm --workspace=backend run prisma:generate && npm --workspace=frontend run build",
+    "validate:backend": "npm --workspace=backend run validate",
+    "prisma:generate": "npm --workspace=backend run prisma:generate",
+    "prisma:validate": "npm --workspace=backend run prisma:validate",
+    "prisma:migrate:deploy": "npm --workspace=backend run prisma:migrate:deploy",
+    "prisma:seed": "npm --workspace=backend run prisma:seed",
+    "setup:admin": "npm --workspace=backend run setup:admin",
+    "test:backend": "npm --workspace=backend run test",
+    "test:frontend": "npm --workspace=frontend run test",
+    "test": "npm run test:backend && npm run test:frontend"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

@@ -1,0 +1,42 @@
+import { Router } from 'express';
+import userActivityRoutes from '../modules/admin/userActivity.routes.js';
+import auditLogsRoutes from '../modules/auditLogs/auditLogs.routes.js';
+import authRoutes from '../modules/auth/auth.routes.js';
+import categoriesRoutes from '../modules/categories/categories.routes.js';
+import dashboardRoutes from '../modules/dashboard/dashboard.routes.js';
+import expenseCategoriesRoutes from '../modules/expenses/expenseCategories.routes.js';
+import expensesRoutes from '../modules/expenses/expenses.routes.js';
+import inventoryRoutes from '../modules/inventory/inventory.routes.js';
+import permissionsRoutes from '../modules/permissions/permissions.routes.js';
+import productsRoutes from '../modules/products/products.routes.js';
+import purchasesRoutes from '../modules/purchases/purchases.routes.js';
+import reportsRoutes from '../modules/reports/reports.routes.js';
+import posRoutes from '../modules/sales/pos.routes.js';
+import salesRoutes from '../modules/sales/sales.routes.js';
+import settingsRoutes from '../modules/settings/settings.routes.js';
+import suppliersRoutes from '../modules/suppliers/suppliers.routes.js';
+import usersRoutes from '../modules/users/users.routes.js';
+import healthRoutes from './health.routes.js';
+
+const router = Router();
+
+router.use('/health', healthRoutes);
+router.use('/auth', authRoutes);
+router.use('/users', usersRoutes);
+router.use('/categories', categoriesRoutes);
+router.use('/products', productsRoutes);
+router.use('/inventory', inventoryRoutes);
+router.use('/suppliers', suppliersRoutes);
+router.use('/purchases', purchasesRoutes);
+router.use('/pos', posRoutes);
+router.use('/sales', salesRoutes);
+router.use('/expense-categories', expenseCategoriesRoutes);
+router.use('/expenses', expensesRoutes);
+router.use('/reports', reportsRoutes);
+router.use('/dashboard', dashboardRoutes);
+router.use('/settings', settingsRoutes);
+router.use('/audit-logs', auditLogsRoutes);
+router.use('/admin/user-activity', userActivityRoutes);
+router.use('/', permissionsRoutes);
+
+export default router;

@@ -1,0 +1,160 @@
+// Phase 02 Demo Data Only — Not connected to backend or database.
+// Real data will be wired in future implementation phases.
+
+export const DEMO_KPIS = {
+  totalSales: {
+    value: 48650,
+    trend: '+12.4%',
+    trendDirection: 'up',
+  },
+  totalPurchases: {
+    value: 26400,
+    trend: '+4.8%',
+    trendDirection: 'up',
+  },
+  totalProducts: {
+    value: 1284,
+    trend: '+38',
+    trendDirection: 'up',
+  },
+  netProfit: {
+    value: 15820,
+    trend: '+9.2%',
+    trendDirection: 'up',
+  },
+};
+
+export const DEMO_MONTHLY_SALES = [
+  { key: 'jan', labelAr: 'يناير', labelEn: 'Jan', sales: 32400, purchases: 19200 },
+  { key: 'feb', labelAr: 'فبراير', labelEn: 'Feb', sales: 35100, purchases: 20500 },
+  { key: 'mar', labelAr: 'مارس', labelEn: 'Mar', sales: 38900, purchases: 22100 },
+  { key: 'apr', labelAr: 'أبريل', labelEn: 'Apr', sales: 34200, purchases: 18800 },
+  { key: 'may', labelAr: 'مايو', labelEn: 'May', sales: 41600, purchases: 23400 },
+  { key: 'jun', labelAr: 'يونيو', labelEn: 'Jun', sales: 39800, purchases: 21900 },
+  { key: 'jul', labelAr: 'يوليو', labelEn: 'Jul', sales: 42300, purchases: 24100 },
+  { key: 'aug', labelAr: 'أغسطس', labelEn: 'Aug', sales: 44800, purchases: 25600 },
+  { key: 'sep', labelAr: 'سبتمبر', labelEn: 'Sep', sales: 51200, purchases: 29400 },
+  { key: 'oct', labelAr: 'أكتوبر', labelEn: 'Oct', sales: 47900, purchases: 26800 },
+  { key: 'nov', labelAr: 'نوفمبر', labelEn: 'Nov', sales: 46100, purchases: 25200 },
+  { key: 'dec', labelAr: 'ديسمبر', labelEn: 'Dec', sales: 48650, purchases: 26400 },
+];
+
+export const DEMO_RECENT_SALES = [
+  {
+    id: 'INV-2026-0142',
+    date: '2026-12-07',
+    itemsCount: 4,
+    totalAmount: 420,
+    paymentMethod: 'cash',
+    status: 'completed',
+  },
+  {
+    id: 'INV-2026-0141',
+    date: '2026-12-07',
+    itemsCount: 2,
+    totalAmount: 185,
+    paymentMethod: 'cash',
+    status: 'completed',
+  },
+  {
+    id: 'INV-2026-0140',
+    date: '2026-12-06',
+    itemsCount: 6,
+    totalAmount: 640,
+    paymentMethod: 'cash',
+    status: 'completed',
+  },
+  {
+    id: 'INV-2026-0139',
+    date: '2026-12-06',
+    itemsCount: 1,
+    totalAmount: 95,
+    paymentMethod: 'cash',
+    status: 'completed',
+  },
+  {
+    id: 'INV-2026-0138',
+    date: '2026-12-05',
+    itemsCount: 5,
+    totalAmount: 510,
+    paymentMethod: 'cash',
+    status: 'pending',
+  },
+  {
+    id: 'INV-2026-0137',
+    date: '2026-12-05',
+    itemsCount: 3,
+    totalAmount: 275,
+    paymentMethod: 'cash',
+    status: 'completed',
+  },
+  {
+    id: 'INV-2026-0136',
+    date: '2026-12-04',
+    itemsCount: 7,
+    totalAmount: 780,
+    paymentMethod: 'cash',
+    status: 'completed',
+  },
+  {
+    id: 'INV-2026-0135',
+    date: '2026-12-04',
+    itemsCount: 2,
+    totalAmount: 160,
+    paymentMethod: 'cash',
+    status: 'completed',
+  },
+];
+
+export const DEMO_LOW_STOCK_ITEMS = [
+  {
+    id: 'PRD-001',
+    nameAr: 'كشكول سلك 100 ورقة مسطر',
+    nameEn: 'Spiral Notebook 100 Sheets',
+    categoryAr: 'أدوات مكتبية',
+    categoryEn: 'Stationery',
+    currentQty: 4,
+    minQty: 20,
+    status: 'critical',
+  },
+  {
+    id: 'PRD-002',
+    nameAr: 'قلم جاف أزرق 0.7 مم',
+    nameEn: 'Blue Ballpoint Pen 0.7mm',
+    categoryAr: 'أقلام',
+    categoryEn: 'Pens & Writing',
+    currentQty: 7,
+    minQty: 30,
+    status: 'critical',
+  },
+  {
+    id: 'PRD-003',
+    nameAr: 'كتاب أساسيات البرمجة الحديثة',
+    nameEn: 'Modern Programming Fundamentals',
+    categoryAr: 'كتب تقنية',
+    categoryEn: 'Tech Books',
+    currentQty: 3,
+    minQty: 10,
+    status: 'critical',
+  },
+  {
+    id: 'PRD-004',
+    nameAr: 'مجموعة ألوان خشب 24 لون',
+    nameEn: 'Colored Pencils Set (24 pcs)',
+    categoryAr: 'أدوات رسم',
+    categoryEn: 'Art Supplies',
+    currentQty: 9,
+    minQty: 15,
+    status: 'low',
+  },
+  {
+    id: 'PRD-005',
+    nameAr: 'ورق طباعة A4 (رزمة 500 ورقة)',
+    nameEn: 'A4 Printing Paper (500 Sheets)',
+    categoryAr: 'ورقيات',
+    categoryEn: 'Paper Products',
+    currentQty: 6,
+    minQty: 12,
+    status: 'low',
+  },
+];
