@@ -8,9 +8,9 @@
   "scripts": {
     "dev": "node --watch src/server.js",
     "start": "node src/server.js",
-    "prisma:generate": "prisma generate --schema=./prisma/schema.prisma",
-    "prisma:validate": "prisma validate --schema=./prisma/schema.prisma",
-    "prisma:migrate:deploy": "prisma migrate deploy --schema=./prisma/schema.prisma",
+    "prisma:generate": "node prisma/runPrisma.js generate --schema=./prisma/schema.prisma",
+    "prisma:validate": "node prisma/runPrisma.js validate --schema=./prisma/schema.prisma",
+    "prisma:migrate:deploy": "node prisma/runPrisma.js migrate deploy --schema=./prisma/schema.prisma",
     "prisma:seed": "node prisma/seed.js",
     "setup:admin": "node prisma/setupAdmin.js",
     "test": "node --test tests/*.test.js",

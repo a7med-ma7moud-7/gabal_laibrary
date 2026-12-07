@@ -25,7 +25,7 @@ export default function LoginPage() {
 
   if (isInitializing) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-cream">
+      <div className="min-h-screen flex items-center justify-center auth-ambient-bg">
         <LoadingState label={t('common.loading')} />
       </div>
     );
@@ -75,14 +75,39 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-cream flex flex-col justify-between px-4 py-6 sm:px-6">
+    <div className="min-h-screen auth-ambient-bg flex flex-col justify-between px-4 py-6 sm:px-6">
+      {/* Subtle Gabal Mountain Contour Curves */}
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 1440 420"
+        preserveAspectRatio="none"
+        className="pointer-events-none fixed inset-x-0 bottom-0 -z-10 h-[44vh] w-full select-none"
+      >
+        <path
+          d="M0 290 C 240 210, 420 340, 690 250 C 940 168, 1180 285, 1440 205 L 1440 420 L 0 420 Z"
+          fill="#183F35"
+          fillOpacity="0.045"
+        />
+        <path
+          d="M0 335 C 310 265, 530 370, 840 285 C 1090 216, 1270 310, 1440 265 L 1440 420 L 0 420 Z"
+          fill="#183F35"
+          fillOpacity="0.065"
+        />
+        <path
+          d="M0 288 C 240 208, 420 338, 690 248 C 940 166, 1180 283, 1440 203"
+          fill="none"
+          stroke="#183F35"
+          strokeOpacity="0.12"
+          strokeWidth="1.25"
+        />
+      </svg>
       {/* Top Bar */}
       <div className="mx-auto w-full max-w-md flex items-center justify-between">
         <BrandLogo />
         <button
           type="button"
           onClick={toggleLanguage}
-          className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-border bg-surface px-3 text-xs font-medium text-ink hover:bg-primary-light/60 hover:text-primary transition-colors"
+          className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-border/80 bg-surface/90 backdrop-blur-sm px-3 text-xs font-medium text-ink shadow-xs hover:bg-primary-light/70 hover:text-primary transition-colors"
         >
           <Globe className="h-4 w-4 text-primary" aria-hidden="true" />
           <span>{language === 'ar' ? 'EN' : 'عربي'}</span>
@@ -91,7 +116,7 @@ export default function LoginPage() {
 
       {/* Main Login Card */}
       <main className="mx-auto w-full max-w-md my-8">
-        <Card className="shadow-sm">
+        <Card className="bg-surface/95 backdrop-blur-sm border-border/80 shadow-[0_18px_45px_-22px_rgba(24,63,53,0.22)]">
           <CardContent className="p-6 sm:p-8 space-y-6">
             <div className="space-y-1.5">
               <div className="inline-flex items-center gap-1.5 rounded-full bg-primary-light px-2.5 py-1 text-[11px] font-medium text-primary">
