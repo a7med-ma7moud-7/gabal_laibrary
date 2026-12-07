@@ -41,6 +41,9 @@ const rawOrigins = [parsed.data.FRONTEND_URL, parsed.data.CORS_ALLOWED_ORIGINS |
 if (process.env.VERCEL_URL) {
   rawOrigins.push(`https://${process.env.VERCEL_URL}`);
 }
+if (process.env.VERCEL_PROJECT_PRODUCTION_URL) {
+  rawOrigins.push(`https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`);
+}
 
 const allowedOrigins = [...new Set(rawOrigins)];
 
