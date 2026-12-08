@@ -15,7 +15,7 @@
     "dev:backend": "npm --workspace=backend run dev",
     "build": "npm run validate:backend && npm run build:frontend",
     "build:frontend": "npm --workspace=frontend run build",
-    "build:vercel": "npm --workspace=backend run prisma:generate && npm --workspace=frontend run build",
+    "build:vercel": "npm --workspace=backend run prisma:migrate:deploy && npm --workspace=backend run prisma:generate && npm --workspace=frontend run build",
     "validate:backend": "npm --workspace=backend run validate",
     "prisma:generate": "npm --workspace=backend run prisma:generate",
     "prisma:validate": "npm --workspace=backend run prisma:validate",
