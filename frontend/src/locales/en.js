@@ -31,6 +31,8 @@ const en = {
     switchToEnglish: 'English',
     switchToArabic: 'العربية',
     languageName: 'English',
+    darkMode: 'Dark Mode',
+    lightMode: 'Light Mode',
   },
   nav: {
     groups: {
@@ -50,7 +52,8 @@ const en = {
       auditLogs: 'Audit Logs',
       userActivity: 'User Activity',
       products: 'Products',
-      categories: 'Categories',
+      categories: 'Main Categories',
+      subcategories: 'Subcategories',
       stock: 'Inventory Overview',
       inventoryProducts: 'Inventory Stock',
       stockMovements: 'Stock Movements',
@@ -321,6 +324,10 @@ const en = {
   categories: {
     title: 'Categories Management',
     subtitle: 'Organize library products into structured main categories and subcategories.',
+    mainCategoriesTitle: 'Main Categories',
+    mainCategoriesSubtitle: 'Manage top-level product categories (e.g., Books, Stationery).',
+    subCategoriesTitle: 'Subcategories',
+    subCategoriesSubtitle: 'Manage subcategories linked under each main category.',
     addMain: 'Add Main Category',
     addSub: 'Add Subcategory',
     editCategory: 'Edit Category',
@@ -385,7 +392,7 @@ const en = {
     },
     columns: {
       name: 'Product Name',
-      sku: 'SKU',
+      sku: 'SKU (Optional)',
       mainCategory: 'Main Category',
       subCategory: 'Subcategory',
       purchasePrice: 'Purchase Price',
@@ -406,7 +413,7 @@ const en = {
     },
     form: {
       name: 'Product Name',
-      sku: 'SKU',
+      sku: 'SKU (Optional)',
       barcode: 'Barcode (optional)',
       description: 'Description (optional)',
       mainCategory: 'Main Category',
@@ -1168,6 +1175,11 @@ const en = {
     neverLoggedIn: 'Never logged in',
     actionsCount: 'Actions',
     lastLoginNote: 'Last login is updated only on successful authentication and does not indicate real-time online presence.',
+    filterByUser: 'Filter by User',
+    allUsers: 'All Users',
+    userActionsTitle: 'User Activity History',
+    noUserActions: 'No recorded actions for this user yet.',
+    lastLogin: 'Last Login',
   },
 };
 

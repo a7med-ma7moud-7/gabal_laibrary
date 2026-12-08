@@ -1,13 +1,15 @@
 import { useState } from 'react';
-import { Bell, Globe, Layers, LogOut, Menu, User } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import { Bell, Globe, Layers, LogOut, Menu, Moon, ShoppingCart, Sun, User } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext.jsx';
 import { useLanguage } from '../../context/LanguageContext.jsx';
+import { useTheme } from '../../context/ThemeContext.jsx';
 import { Badge, Breadcrumbs, Dropdown, DropdownItem, SearchInput, Tooltip } from '../ui/index.js';
 
 export function TopHeader({ currentNavItem, onOpenMobileMenu, onOpenUiShowcase }) {
   const { language, toggleLanguage, t } = useLanguage();
-  const { user, logout } = useAuth();
+  const { isDark, toggleTheme } = useTheme();
+  const { user, hasPermission, logout } = useAuth();
   const navigate = useNavigate();
   const [headerSearch, setHeaderSearch] = useState('');
 
@@ -49,8 +51,18 @@ export function TopHeader({ currentNavItem, onOpenMobileMenu, onOpenUiShowcase }
           </div>
         </div>
 
-        {/* End: Search + Utilities */}
+        {/* End: Quick Sale + Search + Utilities */}
         <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+          {hasPermission('pos.access') && (
+            <Link
+              to="/pos"
+              className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-primary px-3 text-xs font-semibold text-white shadow-xs hover:bg-primary-hover transition-colors"
+            >
+              <ShoppingCart className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span className="hidden sm:inline">{t('dashboardLive.quickActions.newSale')}</span>
+            </Link>
+          )}
+
           <div className="hidden md:block w-56 xl:w-72">
             <SearchInput
               value={headerSearch}
@@ -70,6 +82,25 @@ export function TopHeader({ currentNavItem, onOpenMobileMenu, onOpenUiShowcase }
               className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-surface text-ink-secondary hover:bg-primary-light/60 hover:text-primary transition-colors"
             >
               <Layers className="h-4 w-4" aria-hidden="true" />
+            </button>
+          </Tooltip>
+
+          {/* Theme Toggle (Light / Dark) */}
+          <Tooltip
+            content={isDark ? t('common.lightMode') : t('common.darkMode')}
+            position="bottom"
+          >
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={isDark ? t('common.lightMode') : t('common.darkMode')}
+              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-surface text-ink-secondary hover:bg-primary-light/60 hover:text-primary transition-colors"
+            >
+              {isDark ? (
+                <Sun className="h-4 w-4 text-warning" aria-hidden="true" />
+              ) : (
+                <Moon className="h-4 w-4 text-primary" aria-hidden="true" />
+              )}
             </button>
           </Tooltip>
 

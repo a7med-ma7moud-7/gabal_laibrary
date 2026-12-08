@@ -50,13 +50,6 @@ export const NAVIGATION_GROUPS = [
         permission: 'users.view',
       },
       {
-        id: 'roles',
-        path: '/roles',
-        labelKey: 'nav.items.roles',
-        icon: ShieldCheck,
-        permission: 'roles.view',
-      },
-      {
         id: 'auditLogs',
         path: '/admin/audit-logs',
         labelKey: 'nav.items.auditLogs',
@@ -87,6 +80,13 @@ export const NAVIGATION_GROUPS = [
         id: 'categories',
         path: '/categories',
         labelKey: 'nav.items.categories',
+        icon: FolderTree,
+        permission: 'categories.view',
+      },
+      {
+        id: 'subcategories',
+        path: '/subcategories',
+        labelKey: 'nav.items.subcategories',
         icon: FolderTree,
         permission: 'categories.view',
       },

@@ -136,7 +136,7 @@ export function ProductFormModal({
     if (form.name.trim().length < 2) {
       nextErrors.name = t('products.validation.nameRequired');
     }
-    if (!/^[A-Za-z0-9._-]{2,64}$/.test(form.sku.trim())) {
+    if (form.sku.trim() && !/^[A-Za-z0-9._-]{2,64}$/.test(form.sku.trim())) {
       nextErrors.sku = t('products.validation.skuRequired');
     }
     if (!form.mainCategoryId) {
@@ -178,7 +178,7 @@ export function ProductFormModal({
     try {
       const basePayload = {
         name: form.name.trim(),
-        sku: form.sku.trim(),
+        sku: form.sku.trim() || null,
         barcode: form.barcode.trim() || null,
         description: form.description.trim() || null,
         mainCategoryId: form.mainCategoryId,
@@ -190,16 +190,14 @@ export function ProductFormModal({
         isActive: form.isActive,
       };
 
-      if (isEdit) {
-        await updateProductApi(product.id, basePayload);
-      } else {
-        await createProductApi({
-          ...basePayload,
-          quantity: canSetOpeningStock ? Number.parseInt(form.quantity || '0', 10) : 0,
-        });
-      }
+      const savedProduct = isEdit
+        ? await updateProductApi(product.id, basePayload)
+        : await createProductApi({
+            ...basePayload,
+            quantity: canSetOpeningStock ? Number.parseInt(form.quantity || '0', 10) : 0,
+          });
 
-      onSaved?.(isEdit ? 'updated' : 'created');
+      onSaved?.(isEdit ? 'updated' : 'created', savedProduct);
       onClose?.();
     } catch (error) {
       const details = error.response?.data?.error?.details;
@@ -262,7 +260,6 @@ export function ProductFormModal({
           />
           <Input
             label={t('products.form.sku')}
-            required
             placeholder="e.g. BK-001"
             value={form.sku}
             onChange={setField('sku')}

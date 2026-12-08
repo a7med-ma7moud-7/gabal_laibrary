@@ -173,7 +173,9 @@ export default function ProductsPage() {
     {
       key: 'sku',
       header: t('products.columns.sku'),
-      render: (row) => <span className="font-mono text-xs text-primary">{row.sku}</span>,
+      render: (row) => (
+        <span className="font-mono text-xs text-primary">{row.sku || '—'}</span>
+      ),
     },
     {
       key: 'mainCategory',

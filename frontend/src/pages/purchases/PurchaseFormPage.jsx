@@ -17,6 +17,7 @@ import {
   Textarea,
 } from '../../components/ui/index.js';
 import { useLanguage } from '../../context/LanguageContext.jsx';
+import { getCategoryTreeApi } from '../../services/categoriesService.js';
 import { listProductsApi } from '../../services/productsService.js';
 import {
   createPurchaseApi,
@@ -25,6 +26,7 @@ import {
 } from '../../services/purchasesService.js';
 import { listSuppliersApi } from '../../services/suppliersService.js';
 import { formatCurrency } from '../../utils/formatters.js';
+import { ProductFormModal } from '../products/ProductFormModal.jsx';
 import { SupplierFormModal } from '../suppliers/SupplierFormModal.jsx';
 
 export default function PurchaseFormPage() {
@@ -49,10 +51,15 @@ export default function PurchaseFormPage() {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
   const [quickSupplierOpen, setQuickSupplierOpen] = useState(false);
+  const [quickProductOpen, setQuickProductOpen] = useState(false);
+  const [activeCategoryTree, setActiveCategoryTree] = useState([]);
 
   useEffect(() => {
     listSuppliersApi({ isActive: 'true', limit: 100 })
       .then((res) => setSuppliers(res.items || []))
+      .catch(() => {});
+    getCategoryTreeApi({ activeOnly: true })
+      .then((tree) => setActiveCategoryTree(tree || []))
       .catch(() => {});
   }, []);
 
@@ -305,6 +312,16 @@ export default function PurchaseFormPage() {
       <Card>
         <CardHeader>
           <CardTitle>{t('purchases.form.sectionItems')}</CardTitle>
+          <PermissionGuard permission="products.create">
+            <Button
+              size="sm"
+              variant="outline"
+              leftIcon={Plus}
+              onClick={() => setQuickProductOpen(true)}
+            >
+              {t('products.addProduct')}
+            </Button>
+          </PermissionGuard>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="relative">
@@ -327,7 +344,8 @@ export default function PurchaseFormPage() {
                     <div className="min-w-0">
                       <p className="font-semibold text-ink truncate">{prod.name}</p>
                       <p className="text-[11px] font-mono text-ink-secondary">
-                        {prod.sku} • {t('purchases.form.currentStock')}: {prod.quantity}
+                        {prod.sku ? `${prod.sku} • ` : ''}
+                        {t('purchases.form.currentStock')}: {prod.quantity}
                       </p>
                     </div>
                     <Plus className="h-4 w-4 text-primary shrink-0" aria-hidden="true" />
@@ -491,6 +509,22 @@ export default function PurchaseFormPage() {
         onSaved={(newSupplier) => {
           setSuppliers((prev) => [newSupplier, ...prev]);
           setSupplierId(newSupplier.id);
+        }}
+      />
+
+      <ProductFormModal
+        open={quickProductOpen}
+        onClose={() => setQuickProductOpen(false)}
+        product={null}
+        activeCategoryTree={activeCategoryTree}
+        onSaved={(_mode, newProduct) => {
+          if (newProduct) {
+            setProductResults((prev) => [
+              newProduct,
+              ...prev.filter((p) => p.id !== newProduct.id),
+            ]);
+            handleAddProduct(newProduct);
+          }
         }}
       />
     </div>

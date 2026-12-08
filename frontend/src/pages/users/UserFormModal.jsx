@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { AlertCircle } from 'lucide-react';
+import { AlertCircle, Eye, EyeOff } from 'lucide-react';
 import { Button, Checkbox, Input, Modal, Select } from '../../components/ui/index.js';
 import { useLanguage } from '../../context/LanguageContext.jsx';
 import { createUserApi, updateUserApi } from '../../services/usersService.js';
@@ -21,11 +21,15 @@ export function UserFormModal({ open, onClose, user, roles = [], onSaved }) {
   const [errors, setErrors] = useState({});
   const [serverError, setServerError] = useState('');
   const [submitting, setSubmitting] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
   useEffect(() => {
     if (!open) return;
     setErrors({});
     setServerError('');
+    setShowPassword(false);
+    setShowConfirmPassword(false);
 
     if (user) {
       setForm({
@@ -39,6 +43,7 @@ export function UserFormModal({ open, onClose, user, roles = [], onSaved }) {
         isActive: Boolean(user.isActive),
       });
     } else {
+      const defaultRole = roles.find((r) => r.name === 'ADMIN') || roles[0];
       setForm({
         fullName: '',
         username: '',
@@ -46,18 +51,11 @@ export function UserFormModal({ open, onClose, user, roles = [], onSaved }) {
         phone: '',
         password: '',
         confirmPassword: '',
-        roleId: roles[0]?.id || '',
+        roleId: defaultRole?.id || '',
         isActive: true,
       });
     }
   }, [open, user, roles]);
-
-  const roleOptions = roles.map((role) => ({
-    value: role.id,
-    label: t(`roles.roleNames.${role.name}`) !== `roles.roleNames.${role.name}`
-      ? t(`roles.roleNames.${role.name}`)
-      : role.name,
-  }));
 
   const validate = () => {
     const nextErrors = {};
@@ -202,37 +200,54 @@ export function UserFormModal({ open, onClose, user, roles = [], onSaved }) {
           />
         </div>
 
-        <Select
-          label={t('users.form.role')}
-          placeholder={t('users.form.selectRole')}
-          required
-          options={roleOptions}
-          value={form.roleId}
-          onChange={setField('roleId')}
-          error={errors.roleId}
-          disabled={submitting}
-        />
-
         {!isEdit && (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Input
               label={t('users.form.password')}
-              type="password"
+              type={showPassword ? 'text' : 'password'}
               required
               helperText={t('users.form.passwordHint')}
               value={form.password}
               onChange={setField('password')}
               error={errors.password}
               disabled={submitting}
+              rightElement={
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  aria-label={showPassword ? t('auth.hidePassword') : t('auth.showPassword')}
+                  className="rounded-md p-1 text-ink-secondary hover:bg-cream hover:text-ink transition-colors"
+                >
+                  {showPassword ? (
+                    <EyeOff className="h-4 w-4" aria-hidden="true" />
+                  ) : (
+                    <Eye className="h-4 w-4" aria-hidden="true" />
+                  )}
+                </button>
+              }
             />
             <Input
               label={t('users.form.confirmPassword')}
-              type="password"
+              type={showConfirmPassword ? 'text' : 'password'}
               required
               value={form.confirmPassword}
               onChange={setField('confirmPassword')}
               error={errors.confirmPassword}
               disabled={submitting}
+              rightElement={
+                <button
+                  type="button"
+                  onClick={() => setShowConfirmPassword((prev) => !prev)}
+                  aria-label={showConfirmPassword ? t('auth.hidePassword') : t('auth.showPassword')}
+                  className="rounded-md p-1 text-ink-secondary hover:bg-cream hover:text-ink transition-colors"
+                >
+                  {showConfirmPassword ? (
+                    <EyeOff className="h-4 w-4" aria-hidden="true" />
+                  ) : (
+                    <Eye className="h-4 w-4" aria-hidden="true" />
+                  )}
+                </button>
+              }
             />
           </div>
         )}

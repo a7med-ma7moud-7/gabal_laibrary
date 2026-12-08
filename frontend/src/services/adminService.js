@@ -33,3 +33,8 @@ export async function getRecentUserActivityApi(limit = 20) {
   const res = await apiClient.get('/admin/user-activity/recent', { params: { limit } });
   return res.data.data;
 }
+
+export async function getUserActivityByUserIdApi(userId, limit = 50) {
+  const res = await apiClient.get(`/admin/user-activity/${userId}`, { params: { limit } });
+  return res.data.data;
+}

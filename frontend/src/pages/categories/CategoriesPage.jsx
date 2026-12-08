@@ -39,8 +39,10 @@ import {
 import { CategoryDetailsModal } from './CategoryDetailsModal.jsx';
 import { CategoryFormModal } from './CategoryFormModal.jsx';
 
-export default function CategoriesPage() {
+export default function CategoriesPage({ mode = 'main' }) {
   const { language, t } = useLanguage();
+  const isSubPage = mode === 'sub';
+  const fixedType = isSubPage ? 'sub' : 'main';
 
   const [viewMode, setViewMode] = useState('table'); // 'table' | 'tree'
   const [categories, setCategories] = useState([]);
@@ -49,7 +51,6 @@ export default function CategoriesPage() {
   const [pagination, setPagination] = useState({ page: 1, limit: 15, total: 0, totalPages: 1 });
 
   const [search, setSearch] = useState('');
-  const [typeFilter, setTypeFilter] = useState('');
   const [statusFilter, setStatusFilter] = useState('');
   const [page, setPage] = useState(1);
 
@@ -58,11 +59,20 @@ export default function CategoriesPage() {
   const [actionError, setActionError] = useState('');
   const [feedback, setFeedback] = useState('');
 
-  const [formState, setFormState] = useState({ open: false, mode: 'main', category: null });
+  const [formState, setFormState] = useState({ open: false, mode, category: null });
   const [detailsId, setDetailsId] = useState(null);
   const [statusTarget, setStatusTarget] = useState(null);
   const [deleteTarget, setDeleteTarget] = useState(null);
   const [actionLoading, setActionLoading] = useState(false);
+
+  useEffect(() => {
+    setPage(1);
+    setSearch('');
+    setStatusFilter('');
+    setViewMode('table');
+    setFeedback('');
+    setActionError('');
+  }, [mode]);
 
   const loadCategories = useCallback(async () => {
     setLoading(true);
@@ -73,7 +83,7 @@ export default function CategoriesPage() {
           page,
           limit: 15,
           search: search.trim(),
-          type: typeFilter,
+          type: fixedType,
           isActive: statusFilter,
         }),
         getCategoryTreeApi(),
@@ -89,7 +99,7 @@ export default function CategoriesPage() {
     } finally {
       setLoading(false);
     }
-  }, [page, search, typeFilter, statusFilter, t]);
+  }, [page, search, fixedType, statusFilter, t]);
 
   useEffect(() => {
     loadCategories();
@@ -144,20 +154,15 @@ export default function CategoriesPage() {
       header: t('categories.columns.name'),
       render: (row) => <span className="font-semibold text-ink">{row.name}</span>,
     },
-    {
-      key: 'type',
-      header: t('categories.columns.type'),
-      render: (row) => (
-        <Badge variant={row.type === 'MAIN' ? 'primary' : 'info'}>
-          {row.type === 'MAIN' ? t('categories.mainCategory') : t('categories.subCategory')}
-        </Badge>
-      ),
-    },
-    {
-      key: 'parentName',
-      header: t('categories.columns.parent'),
-      render: (row) => <span className="text-ink-secondary">{row.parentName || '—'}</span>,
-    },
+    ...(isSubPage
+      ? [
+          {
+            key: 'parentName',
+            header: t('categories.columns.parent'),
+            render: (row) => <span className="text-ink-secondary">{row.parentName || '—'}</span>,
+          },
+        ]
+      : []),
     {
       key: 'subcategoriesCount',
       header: t('categories.columns.subcategories'),
@@ -261,27 +266,36 @@ export default function CategoriesPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h2 className="text-xl font-bold text-ink">{t('categories.title')}</h2>
-          <p className="text-sm text-ink-secondary mt-1">{t('categories.subtitle')}</p>
+          <h2 className="text-xl font-bold text-ink">
+            {isSubPage ? t('categories.subCategoriesTitle') : t('categories.mainCategoriesTitle')}
+          </h2>
+          <p className="text-sm text-ink-secondary mt-1">
+            {isSubPage
+              ? t('categories.subCategoriesSubtitle')
+              : t('categories.mainCategoriesSubtitle')}
+          </p>
         </div>
 
         <PermissionGuard permission="categories.create">
           <div className="flex flex-wrap items-center gap-2.5">
-            <Button
-              variant="outline"
-              leftIcon={FolderTree}
-              disabled={activeMainCategories.length === 0}
-              onClick={() => setFormState({ open: true, mode: 'sub', category: null })}
-            >
-              {t('categories.addSub')}
-            </Button>
-            <Button
-              variant="primary"
-              leftIcon={FolderPlus}
-              onClick={() => setFormState({ open: true, mode: 'main', category: null })}
-            >
-              {t('categories.addMain')}
-            </Button>
+            {isSubPage ? (
+              <Button
+                variant="primary"
+                leftIcon={FolderTree}
+                disabled={activeMainCategories.length === 0}
+                onClick={() => setFormState({ open: true, mode: 'sub', category: null })}
+              >
+                {t('categories.addSub')}
+              </Button>
+            ) : (
+              <Button
+                variant="primary"
+                leftIcon={FolderPlus}
+                onClick={() => setFormState({ open: true, mode: 'main', category: null })}
+              >
+                {t('categories.addMain')}
+              </Button>
+            )}
           </div>
         </PermissionGuard>
       </div>
@@ -326,7 +340,7 @@ export default function CategoriesPage() {
             />
 
             {viewMode === 'table' && (
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 w-full lg:w-auto lg:min-w-[540px]">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 w-full lg:w-auto lg:min-w-[420px]">
                 <SearchInput
                   value={search}
                   onChange={(e) => {
@@ -339,18 +353,6 @@ export default function CategoriesPage() {
                   }}
                   placeholder={t('categories.searchPlaceholder')}
                   aria-label={t('categories.searchPlaceholder')}
-                />
-                <Select
-                  value={typeFilter}
-                  onChange={(e) => {
-                    setTypeFilter(e.target.value);
-                    setPage(1);
-                  }}
-                  options={[
-                    { value: '', label: t('categories.allTypes') },
-                    { value: 'main', label: t('categories.mainCategory') },
-                    { value: 'sub', label: t('categories.subCategory') },
-                  ]}
                 />
                 <Select
                   value={statusFilter}

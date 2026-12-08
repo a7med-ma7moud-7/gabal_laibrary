@@ -76,7 +76,16 @@ export function AppRoutes() {
           path="/categories"
           element={
             <ProtectedRoute permission="categories.view">
-              <CategoriesPage />
+              <CategoriesPage mode="main" />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/subcategories"
+          element={
+            <ProtectedRoute permission="categories.view">
+              <CategoriesPage mode="sub" />
             </ProtectedRoute>
           }
         />

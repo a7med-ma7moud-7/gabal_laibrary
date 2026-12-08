@@ -267,9 +267,12 @@ export async function createProduct(data, actor, req) {
 
   await validateProductSubcategory(prisma, data.categoryId, data.mainCategoryId);
 
-  const existingSku = await prisma.product.findUnique({ where: { sku: data.sku } });
-  if (existingSku) {
-    throw new AppError('SKU already exists', 409, { code: 'DUPLICATE_SKU' });
+  const resolvedSku = data.sku ? data.sku.trim() : null;
+  if (resolvedSku) {
+    const existingSku = await prisma.product.findUnique({ where: { sku: resolvedSku } });
+    if (existingSku) {
+      throw new AppError('SKU already exists', 409, { code: 'DUPLICATE_SKU' });
+    }
   }
 
   if (data.barcode) {
@@ -286,7 +289,7 @@ export async function createProduct(data, actor, req) {
     const product = await tx.product.create({
       data: {
         name: data.name,
-        sku: data.sku,
+        sku: resolvedSku,
         barcode: data.barcode ?? null,
         description: data.description ?? null,
         categoryId: data.categoryId,

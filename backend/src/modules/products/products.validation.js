@@ -24,11 +24,16 @@ const optionalDescription = z
   .transform((val) => (val === undefined ? undefined : val && val.length > 0 ? val : null));
 
 const skuRule = z
-  .string({ required_error: 'SKU is required' })
+  .string()
   .trim()
   .min(2, 'SKU must be at least 2 characters')
   .max(64, 'SKU is too long')
   .regex(/^[A-Za-z0-9._-]+$/, 'SKU may only contain letters, numbers, dots, underscores, and hyphens');
+
+const optionalSkuRule = z
+  .union([skuRule, z.literal(''), z.null()])
+  .optional()
+  .transform((val) => (val === undefined ? undefined : val && val.length > 0 ? val : null));
 
 export const listProductsQuerySchema = z.object({
   page: z.coerce.number().int().min(1).default(1),
@@ -54,7 +59,7 @@ export const createProductSchema = z.object({
     .trim()
     .min(2, 'Product name must be at least 2 characters')
     .max(180, 'Product name is too long'),
-  sku: skuRule,
+  sku: optionalSkuRule,
   barcode: optionalBarcode,
   description: optionalDescription,
   mainCategoryId: z.string().trim().min(1).optional(),
@@ -93,7 +98,7 @@ export const updateProductSchema = z
       .min(2, 'Product name must be at least 2 characters')
       .max(180, 'Product name is too long')
       .optional(),
-    sku: skuRule.optional(),
+    sku: optionalSkuRule,
     barcode: optionalBarcode,
     description: optionalDescription,
     mainCategoryId: z.string().trim().min(1).optional(),

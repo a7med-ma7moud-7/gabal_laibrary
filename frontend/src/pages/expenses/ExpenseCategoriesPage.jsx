@@ -184,8 +184,12 @@ export default function ExpenseCategoriesPage() {
               <table className="w-full text-sm">
                 <thead>
                   <tr className="border-b border-border bg-surface-subtle/60 text-start text-xs font-semibold uppercase tracking-wide text-text-muted">
-                    <th className="px-5 py-3.5 text-start">{t('expenses.categories.nameEn')}</th>
-                    <th className="px-5 py-3.5 text-start">{t('expenses.categories.nameAr')}</th>
+                    <th className="px-5 py-3.5 text-start">
+                      {isRtl ? t('expenses.categories.nameAr') : t('expenses.categories.nameEn')}
+                    </th>
+                    <th className="px-5 py-3.5 text-start">
+                      {isRtl ? t('expenses.categories.nameEn') : t('expenses.categories.nameAr')}
+                    </th>
                     <th className="px-5 py-3.5 text-start">{t('expenses.categories.expensesCount')}</th>
                     <th className="px-5 py-3.5 text-start">{t('expenses.categories.status')}</th>
                     {canManage && (

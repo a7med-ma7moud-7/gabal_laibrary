@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { AlertCircle } from 'lucide-react';
+import { AlertCircle, Eye, EyeOff } from 'lucide-react';
 import { Button, Input, Modal } from '../../components/ui/index.js';
 import { useLanguage } from '../../context/LanguageContext.jsx';
 import { resetUserPasswordApi } from '../../services/usersService.js';
@@ -8,6 +8,8 @@ export function ResetPasswordModal({ open, onClose, user, onSuccess }) {
   const { t } = useLanguage();
   const [newPassword, setNewPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
+  const [showNewPassword, setShowNewPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [errors, setErrors] = useState({});
   const [serverError, setServerError] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -16,6 +18,8 @@ export function ResetPasswordModal({ open, onClose, user, onSuccess }) {
     if (!open) return;
     setNewPassword('');
     setConfirmPassword('');
+    setShowNewPassword(false);
+    setShowConfirmPassword(false);
     setErrors({});
     setServerError('');
   }, [open, user]);
@@ -86,23 +90,51 @@ export function ResetPasswordModal({ open, onClose, user, onSuccess }) {
 
         <Input
           label={t('users.form.newPassword')}
-          type="password"
+          type={showNewPassword ? 'text' : 'password'}
           required
           helperText={t('users.form.passwordHint')}
           value={newPassword}
           onChange={(e) => setNewPassword(e.target.value)}
           error={errors.newPassword}
           disabled={submitting}
+          rightElement={
+            <button
+              type="button"
+              onClick={() => setShowNewPassword((prev) => !prev)}
+              aria-label={showNewPassword ? t('auth.hidePassword') : t('auth.showPassword')}
+              className="rounded-md p-1 text-ink-secondary hover:bg-cream hover:text-ink transition-colors"
+            >
+              {showNewPassword ? (
+                <EyeOff className="h-4 w-4" aria-hidden="true" />
+              ) : (
+                <Eye className="h-4 w-4" aria-hidden="true" />
+              )}
+            </button>
+          }
         />
 
         <Input
           label={t('users.form.confirmPassword')}
-          type="password"
+          type={showConfirmPassword ? 'text' : 'password'}
           required
           value={confirmPassword}
           onChange={(e) => setConfirmPassword(e.target.value)}
           error={errors.confirmPassword}
           disabled={submitting}
+          rightElement={
+            <button
+              type="button"
+              onClick={() => setShowConfirmPassword((prev) => !prev)}
+              aria-label={showConfirmPassword ? t('auth.hidePassword') : t('auth.showPassword')}
+              className="rounded-md p-1 text-ink-secondary hover:bg-cream hover:text-ink transition-colors"
+            >
+              {showConfirmPassword ? (
+                <EyeOff className="h-4 w-4" aria-hidden="true" />
+              ) : (
+                <Eye className="h-4 w-4" aria-hidden="true" />
+              )}
+            </button>
+          }
         />
       </form>
     </Modal>

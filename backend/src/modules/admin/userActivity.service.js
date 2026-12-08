@@ -72,6 +72,7 @@ export async function getUserActivityOverview() {
       activeUsersCount,
       inactiveUsersCount,
     },
+    users: users.map(formatSafeUserSummary),
     latestLogins,
     mostActiveUsers,
   };

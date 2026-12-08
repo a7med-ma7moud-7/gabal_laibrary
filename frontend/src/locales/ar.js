@@ -31,6 +31,8 @@ const ar = {
     switchToEnglish: 'English',
     switchToArabic: 'العربية',
     languageName: 'العربية',
+    darkMode: 'الوضع الليلي',
+    lightMode: 'الوضع النهاري',
   },
   nav: {
     groups: {
@@ -50,7 +52,8 @@ const ar = {
       auditLogs: 'سجل المراجعة (Audit Logs)',
       userActivity: 'نشاط المستخدمين',
       products: 'المنتجات',
-      categories: 'التصنيفات',
+      categories: 'التصنيفات الرئيسية',
+      subcategories: 'التصنيفات الفرعية',
       stock: 'نظرة عامة على المخزون',
       inventoryProducts: 'أرصدة المخزون',
       stockMovements: 'حركات المخزون',
@@ -321,6 +324,10 @@ const ar = {
   categories: {
     title: 'إدارة التصنيفات',
     subtitle: 'تنظيم أصناف المكتبة ضمن تصنيفات رئيسية وتصنيفات فرعية.',
+    mainCategoriesTitle: 'التصنيفات الرئيسية',
+    mainCategoriesSubtitle: 'إدارة التصنيفات الرئيسية للمنتجات (مثل: الكتب، الأدوات المكتبية).',
+    subCategoriesTitle: 'التصنيفات الفرعية',
+    subCategoriesSubtitle: 'إدارة التصنيفات الفرعية المرتبطة بكل تصنيف رئيسي.',
     addMain: 'إضافة تصنيف رئيسي',
     addSub: 'إضافة تصنيف فرعي',
     editCategory: 'تعديل التصنيف',
@@ -406,7 +413,7 @@ const ar = {
     },
     form: {
       name: 'اسم المنتج',
-      sku: 'رمز المنتج (SKU)',
+      sku: 'رمز المنتج (SKU) (اختياري)',
       barcode: 'الباركود (اختياري)',
       description: 'الوصف (اختياري)',
       mainCategory: 'التصنيف الرئيسي',
@@ -1168,6 +1175,11 @@ const ar = {
     neverLoggedIn: 'لم يسجل دخول بعد',
     actionsCount: 'عدد العمليات',
     lastLoginNote: 'تُحدَّث آخر عملية دخول عند تسجيل الدخول الناجح فقط ولا تعني بالضرورة أن المستخدم متصل الآن.',
+    filterByUser: 'تصفية حسب المستخدم',
+    allUsers: 'جميع المستخدمين',
+    userActionsTitle: 'سجل نشاط المستخدم',
+    noUserActions: 'لا توجد إجراءات مسجلة لهذا المستخدم حتى الآن.',
+    lastLogin: 'آخر تسجيل دخول',
   },
 };
 

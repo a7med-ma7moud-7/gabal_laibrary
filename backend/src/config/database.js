@@ -7,6 +7,10 @@ export function getPrismaClient() {
   if (!globalForPrisma.__gabalPrisma) {
     globalForPrisma.__gabalPrisma = new PrismaClient({
       log: env.isDevelopment ? ['warn', 'error'] : ['error'],
+      transactionOptions: {
+        maxWait: 15000,
+        timeout: 25000,
+      },
     });
   }
 

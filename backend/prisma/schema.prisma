@@ -198,7 +198,7 @@ model Category {
 model Product {
   id             String          @id @default(cuid())
   name           String
-  sku            String          @unique
+  sku            String?         @unique
   barcode        String?         @unique
   description    String?
   categoryId     String

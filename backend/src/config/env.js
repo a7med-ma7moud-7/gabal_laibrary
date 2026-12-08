@@ -19,7 +19,7 @@ const envSchema = z.object({
   DATABASE_URL: z.string().optional(),
   DIRECT_URL: z.string().optional(),
   JWT_ACCESS_SECRET: z.string().optional(),
-  JWT_ACCESS_EXPIRES_IN: z.string().default('15m'),
+  JWT_ACCESS_EXPIRES_IN: z.string().default('24h'),
   REFRESH_TOKEN_SECRET: z.string().optional(),
   REFRESH_TOKEN_EXPIRES_IN: z.string().default('7d'),
   BUSINESS_TIMEZONE: z.string().default('Africa/Cairo'),
